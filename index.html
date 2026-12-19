@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06192b">
+<title>عقاري | عنوانك الجاي</title>
+<meta name="description" content="جرّب عقاري في جولة تفاعلية من مدخل البيت لحد الصالة، وشوف إزاي تعرض عقارك.">
+
+<style>@font-face{font-family:Arabic;src:url(3kary-assets/504d7407d86875ac.ttf)}
+@font-face{font-family:Arabic;src:url(3kary-assets/ded6fc7359ca36d1.ttf);font-weight:700}
+@font-face{font-family:Kufi;src:url(3kary-assets/11c1608fb7c70135.ttf);font-weight:700}
+:root{--gold:#f3cd8a;--navy:#06192b;--muted:#c0cdd8;color-scheme:dark;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:#fff;background:var(--navy);font:16px/1.7 Arabic,Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button,select,input{font:inherit}
+button{border:0;background:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+header,nav,.brand,.gold,.site,.prompt,.switch,.status,footer{display:flex;align-items:center}
+header{position:fixed;inset:0 0 auto;z-index:12;justify-content:space-between;padding:22px 6vw;background:linear-gradient(#051423df,transparent)}
+.brand{font:700 29px Kufi;gap:12px}
+.mark,.beacon i,.newpin i{display:block;position:relative;width:32px;height:32px;transform:rotate(-45deg);border-radius:50% 50% 50% 4px;background:var(--gold)}
+.mark:after,.beacon i:after,.newpin i:after{content:"";position:absolute;inset:24%;background:var(--navy);transform:rotate(45deg);clip-path:polygon(0 45%,50% 0,100% 45%,100% 100%,62% 100%,62% 65%,38% 65%,38% 100%,0 100%)}
+nav{gap:38px;font-size:15px}
+nav a:hover,footer a:hover{color:var(--gold)}
+.site,.gold{justify-content:center;width:fit-content;padding:10px 25px;border-radius:12px;font-weight:700}
+.site{border:1px solid #f3cd8a9c;color:var(--gold);background:#071b30b0}
+.gold{background:var(--gold);color:#102c46;min-height:54px;padding-inline:30px;box-shadow:0 8px 30px #0002}
+.gold:hover,.site:hover{background:#ffdfac;color:#071b30}
+.chapter{height:610svh;position:relative}
+.stage{height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 28% 55%,#113454,transparent 66%),#06192b}
+.anchor{position:absolute;pointer-events:none}
+#map{top:23%}#inside{top:54%}#details{top:80%}
+.diorama{position:absolute;left:-9%;width:80%;height:100%;top:0;transform-origin:50% 50%}
+.city,.model{width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(ellipse 51% 49%,#000 58%,transparent 100%)}
+.copy{position:absolute;right:6%;width:40%;top:50%;transform:translateY(-50%);z-index:3}
+h1,h2,h3,p{margin:0}
+h1,h2{font:700 clamp(36px,4.55vw,84px)/1.6 Kufi,Arial,sans-serif;letter-spacing:-.035em}
+h2{font-size:clamp(34px,3.8vw,70px)}
+em{color:var(--gold);font-style:normal}
+.copy p,.pitch p{font-size:clamp(17px,1.45vw,23px);max-width:23em;color:var(--muted);margin:18px 0 28px}
+.beacon,.newpin{position:absolute;left:48%;top:46%;transform:translate(-50%,-100%)}
+.beacon i{height:66px;width:66px;background:linear-gradient(130deg,#d79842,#ffe5a9 70%);box-shadow:-5px 6px 0 #a66d26,0 0 40px #ecbe6c66}
+.beacon:after,.newpin:after{content:"";position:absolute;bottom:-31px;left:50%;width:110px;height:35px;border:2px solid var(--gold);border-radius:50%;transform:translateX(-50%);box-shadow:0 0 25px #ffcc76,inset 0 0 22px #ffc66f;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{from{scale:.7;opacity:1}to{scale:1.22;opacity:.12}}
+.prompt{position:absolute;bottom:4.5%;right:6%;gap:12px;color:#c3d1dc;font-size:14px}
+.prompt i{width:19px;height:30px;border:1px solid #fff9;border-radius:14px;display:grid;justify-content:center;padding-top:5px}
+.prompt i:after{content:"";width:3px;height:7px;background:var(--gold);border-radius:4px;animation:drop 1.6s infinite}
+@keyframes drop{to{translate:0 9px;opacity:0}}
+.pick,.details,.exterior,.interior,.phone,.pins{opacity:0;pointer-events:none}
+.pins{position:absolute;inset:0}
+.pins button,.newpin strong{position:absolute;background:#fff;color:#12385d;font-weight:700;border-radius:11px;white-space:nowrap;padding:6px 13px;box-shadow:0 7px 24px #0005;transform:translate(-50%,-100%);font-size:15px}
+.pins button:after{content:"";position:absolute;top:98%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:white}
+.pins button[aria-pressed=true]{background:var(--gold);z-index:2}
+.pins button[aria-pressed=true]:after{border-top-color:var(--gold)}
+.switch{background:#ffffff13;border:1px solid #ffffff30;border-radius:12px;width:fit-content;padding:4px;margin:18px 0}
+.switch button{padding:6px 28px;border-radius:8px}
+.switch button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.selection{padding-right:16px;border-right:2px solid var(--gold);margin-bottom:20px}
+.selection strong,.selection b{font-size:21px}
+.selection b{color:var(--gold)}
+small{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.exterior,.interior{position:absolute;inset:0;z-index:4;overflow:hidden}
+.exterior img,.interior img,.gallery img,.demo article img{width:100%;height:100%;object-fit:cover;display:block}
+.phone{position:absolute;width:min(340px,39svh,37vw);left:29%;top:51%;transform:translate(-50%,-50%);z-index:5;background:white;color:#12385d;border:7px solid #101a26;box-shadow:0 0 0 2px #a7afbb,0 30px 80px #0007;border-radius:42px;overflow:hidden;aspect-ratio: .51;container-type:inline-size}
+.status{justify-content:space-between;direction:ltr;padding:3% 8%;font:700 4cqw Arial}
+.status i{width:32%;height:6cqw;background:#121820;border-radius:20px}
+.gallery{height:45%;position:relative}
+.gallery button{position:absolute;background:#fffffff0;border-radius:30px;color:var(--navy);font-weight:700}
+.heart{left:5%;top:6%;font:28px/1 Arial;width:40px;height:40px}
+.heart[aria-pressed=true]{color:#ba483c}
+.photo{bottom:6%;right:6%;padding:4px 14px;font-size:4.6cqw}
+.info{padding:4% 7%;font-size:5cqw;line-height:1.8}
+.info h3{font-size:6.5cqw}
+.info b{font-size:6cqw}
+.info small{margin:0;color:#627084;font-size:4.4cqw}
+.saved{height:9cqw;color:#32745c;font-size:4.4cqw}
+.info a{display:block;background:#12385d;color:white;text-align:center;border-radius:10px;padding:3%}
+#sell{min-height:100svh;display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:center;padding:110px 7vw 70px;background:#0b263f}
+form{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+label{display:grid;gap:6px;min-width:0}
+label:first-child{grid-column:1/-1}
+input,select{width:100%;padding:10px 12px;background:#041a2c;border:1px solid #ffffff40;border-radius:10px;color:white}
+form button{grid-column:1/-1}
+.demo{position:relative;display:grid;place-items:center;min-height:380px}
+.demo>*{grid-area:1/1}
+.demo article{background:white;color:#12385d;border-radius:22px;overflow:hidden;width:min(320px,80%);box-shadow:0 20px 55px #0006;transform:rotate(-4deg);transition:.65s;z-index:1}
+.demo article img{height:185px}
+.demo article div{padding:18px}
+.demo article strong{font-size:21px}
+.model{opacity:.45;transition:.7s}
+.newpin{opacity:0;transition:.6s;top:52%}
+.newpin strong{bottom:6px;left:50%}
+.demo.placed .model,.placed .newpin{opacity:1}
+.placed article{transform:scale(.02);opacity:0}
+footer{padding:100px 20px;flex-direction:column;gap:25px;text-align:center}
+.progress{position:fixed;bottom:0;right:0;height:3px;background:var(--gold);z-index:15}
+@media(max-width:760px){
+header{padding:14px 5vw}.brand{font-size:23px}.mark{width:25px;height:25px}nav{display:none}.site{font-size:14px;padding:7px 16px}
+.copy{right:6%;width:88%;top:13%;transform:none}
+h1,h2{font-size:clamp(30px,7.5vw,45px);line-height:1.48}
+.copy p{font-size:16px;margin:10px 0 16px;max-width:95%}
+.gold{padding:8px 20px;min-height:44px;font-size:15px}
+.diorama{width:135%;left:-17.5%;top:40%;height:59%}
+.prompt{bottom:2%;font-size:13px}
+.beacon i{width:45px;height:45px}
+.pick{top:11%}.pick h2 br,.details h2 br{display:none}
+.pick h2,.details h2{font-size:clamp(23px,5.6vw,34px)}
+.switch{margin:12px 0}.switch button{font-size:14px;padding:4px 22px}
+.selection{margin:0 0 12px;font-size:14px}.selection strong,.selection b{font-size:16px}
+.pick small{margin-top:6px}
+.pins button{font-size:13px;padding:5px 8px}
+.phone{width:min(28svh,62vw);left:50%;top:68%;border-radius:30px;border-width:5px}
+.details{top:11%}.details p{font-size:15px;line-height:1.6}
+.heart{width:30px;height:30px;font-size:22px}
+#sell{grid-template-columns:1fr;padding:85px 6% 35px;gap:24px}
+.pitch p{font-size:16px}form{font-size:15px;gap:10px}.demo{min-height:295px}
+.demo article img{height:140px}footer{padding:65px 20px}
+}
+@media(max-height:680px) and (max-width:760px){
+.copy{top:11%}.diorama{height:50%;top:49%}.prompt{display:none}.phone{top:71%;width:25svh}.pick small{margin-top:2px}.details p{margin:5px 0}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,:before,:after{animation:none!important;transition:none!important}}
+.diorama{height:auto;aspect-ratio:1586/992;top:50%;translate:0 -50%}
+.city{position:absolute;inset:0;mask-image:radial-gradient(ellipse 49% 51% at 46% 51%,black 54%,transparent 100%)}
+.routes{position:absolute;inset:0;width:100%;fill:none;stroke:#ffebb7;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 4px #ffae37);stroke-dasharray:1;stroke-dashoffset:1}
+.tour{position:absolute;z-index:6;bottom:9%;left:50%;translate:-50%;white-space:nowrap;opacity:0}
+.pins button{transition:background .25s,box-shadow .25s}
+.pins button:hover{box-shadow:0 0 24px #fac370b0}
+.copy p{max-width:21em}
+@media(min-width:761px){.diorama{left:-11%}.hero{width:39%}h1{font-size:min(4.23vw,84px)}}
+@media(max-width:760px){.diorama{top:68%;width:151%;left:-25.5%}.city{mask-image:radial-gradient(ellipse 62% 50%,black 56%,transparent 100%)}.pins button:nth-child(2){top:71%!important}.pins button:last-child{top:31%!important}.copy p{max-width:100%}}
+@media(max-width:760px) and (max-height:680px){.diorama{top:76%}.pick h2,.details h2{font-size:21px}}
+@media(max-height:570px){header{padding-block:6px}.copy p{display:none}.gold{margin-top:8px;min-height:36px;padding-block:5px}.pick h2{display:none}.selection{font-size:13px;margin-bottom:4px}.selection strong,.selection b{font-size:15px}.switch{margin:6px 0}.pick{top:56%}.pick small{font-size:11px}}
+@media(max-width:760px) and (max-height:570px){.pick{top:14%}.copy{top:15%}.diorama{width:min(145%,90svh);left:50%;translate:-50% -50%;top:77%}.phone{top:69%}}
+.exterior img{transform-origin:50% 41%}
+:root{scroll-behavior:auto}
+.movie{height:580svh;position:relative}
+.cinema{position:sticky;top:0;height:100dvh;overflow:hidden;background:#030812}
+.cinema .visual,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{background:linear-gradient(270deg,rgba(1,9,22,var(--density,.96)),transparent 64%),linear-gradient(#020817a8,transparent 24%,transparent 68%,#010815ed)}
+.opening,.ending{position:absolute;right:6%;top:48%;transform:translateY(-50%);text-shadow:0 4px 28px #0009}
+.opening h1{font-size:min(4.9vw,9svh);line-height:1.52}
+.opening p{font-size:clamp(16px,1.5vw,24px);margin:14px 0 30px;color:#e3ebf4}
+.watch{display:flex;align-items:center;gap:13px;background:#f6cf89;color:#0b1e35;border-radius:50px;padding:13px 27px;font-weight:700;font-size:17px}
+.watch i{border-block:7px solid transparent;border-left:11px solid currentColor}
+.watch:hover{background:white}
+.ending{visibility:hidden}
+.ending a{margin-top:22px;text-shadow:none}
+
+
+
+
+
+.hint,.skip{position:absolute;bottom:4%;font-size:14px;color:#f4f5fb;text-shadow:0 2px 8px black}
+.hint{right:6%}.skip{left:6%}
+.explore{height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 28% 55%,#113454,transparent 66%),#06192b}
+.explore .pins,.explore .pick,.explore .phone,.explore .details{opacity:1;pointer-events:auto}
+.explore .routes{stroke-dashoffset:0}
+@media(max-aspect-ratio:1/1){
+.opening,.ending{top:13%;transform:none;right:7%;left:7%}
+.opening h1,.ending h2{font-size:min(8vw,4.6svh);line-height:1.38}
+.opening p{display:none}
+.watch,.ending a{margin-top:14px;font-size:14px;padding:8px 19px}
+.shade{background:linear-gradient(180deg,rgba(1,9,22,var(--density,.96)),rgba(1,9,22,var(--half,.58)) 26%,transparent 52%,transparent 70%,#010815ee)}
+.cinema .visual{height:80%;top:10%;mask-image:linear-gradient(transparent,black 14%,black 86%,transparent)}
+
+.hint,.skip{font-size:12px;bottom:max(3%,env(safe-area-inset-bottom))}
+}
+@media(max-height:530px) and (orientation:landscape){.opening p,.hint,.skip{display:none}.opening{top:50%}.watch{padding:6px 16px;margin-top:8px;font-size:14px}}
+.explore#map,.explore#details{top:auto}@media(max-aspect-ratio:1/1){.cinema .visual{top:18%;height:72%}.opening,.ending{top:11%}.opening h1{font-size:min(7vw,4svh)}}
+.loading{position:absolute;bottom:17%;left:50%;translate:-50%;z-index:2;text-shadow:0 1px 5px black;font-size:14px}.loading:not(:empty){background:#041424cc;padding:5px 14px;border-radius:16px}.visual{pointer-events:none} .cinema .visual{left:0;right:auto}
+.watch{border-radius:12px}
+.cinema canvas.visual{visibility:hidden}
+
+@media(max-aspect-ratio:1/1){
+.cinema .visual{height:100%;top:0;mask-image:none}
+.shade{background:linear-gradient(180deg,#010917b0,rgba(1,9,22,var(--half,.72)) 26%,transparent 56%,transparent 64%,#010815ed)}
+.opening,.ending{top:16%}.opening h1{font-size:min(9vw,5svh)}
+}
+header{background:#fffefa;color:#12385d;padding:12px 6%;box-shadow:0 1px 10px #0019320e}
+.mark{background:#d9a14b}.mark:after{background:#fffefa}
+.site,.watch,.gold{border:0;border-radius:40px}
+.site{background:#12385d;color:white}
+nav a:hover{color:#b27c29}
+.opening{top:49%;text-shadow:0 3px 24px #0005}
+.opening h1{font-size:min(5vw,9svh);line-height:1.45}
+.opening p{margin:12px 0 24px}
+.shade{background:linear-gradient(270deg,rgba(4,22,36,var(--density,.96)),transparent 55%),linear-gradient(transparent 62%,#03121de8)}
+.movie{height:690svh}
+#butterfly{width:clamp(60px,7.8vw,132px);aspect-ratio:1;position:fixed;top:0;left:0;pointer-events:none;z-index:10;perspective:360px;filter:drop-shadow(2px 7px 5px #0004);will-change:transform}
+#butterfly i{position:absolute;inset:0 50% 0 0;background:url(3kary-assets/dccdbd66b5e45dd7.png) left center/200% 100% no-repeat;transform-origin:right;animation:beat .39s ease-in-out infinite alternate}
+#butterfly i+i{inset:0 0 0 49.7%;background-position:right;transform-origin:left;animation-name:reverseBeat}
+@keyframes beat{from{transform:rotateY(7deg)}to{transform:rotateY(73deg)}}
+@keyframes reverseBeat{from{transform:rotateY(-7deg)}to{transform:rotateY(-73deg)}}
+#map{background:#102c42}
+#map .city{object-fit:cover;mask-image:none}
+#map .diorama{left:0;top:0;translate:none;width:100%;height:100%;aspect-ratio:auto}
+#map .diorama:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(270deg,#05182bf7 0%,#05182bca 25%,transparent 55%)}
+#map .pins{width:78%;right:auto;left:0;z-index:2}
+#details,#sell{background:#fcfaf5;color:#12385d;--muted:#50647a}
+#details em,#sell em{color:#b67a24}
+#details .gold,#sell .gold{background:#12385d;color:white}
+#sell{background:#f4eee4}
+#sell input,#sell select{background:white;color:#12385d;border-color:#12385d40}
+.villa{width:100%;transition:.6s;filter:drop-shadow(0 18px 14px #49301b33)}
+.demo .model,.placed .villa{opacity:0}
+.demo article{width:76%;transform:none;align-self:end;translate:0 30%;border-radius:18px;box-shadow:0 8px 30px #44372821}
+.demo article img{display:none}.demo article div{padding:10px 20px}.demo article strong{font-size:17px}
+#sell{padding-bottom:115px}
+@media(max-width:760px){
+header{padding:10px 5%}
+.opening,.ending{top:14%;right:6%}.opening h1{font-size:min(9vw,5svh)}
+.shade{background:linear-gradient(#0516269c,rgba(3,19,31,var(--half,.8)) 24%,transparent 53%,transparent 65%,#031520ef)}
+#map .diorama:before{background:linear-gradient(#05182b 10%,#05182bc9 40%,transparent 65%)}
+#map .pins{inset:49% 0 0;width:100%}
+#map .pins button:nth-child(2){left:18%!important}#map .pins button:last-child{left:77%!important}
+.demo article{translate:0 20%}.demo article div{padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){#butterfly{display:none}}
+.socials{margin-top:48px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;width:100%}
+footer .socials a{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:40px;background:var(--gold);color:#102c46;font-weight:700;min-height:50px;width:clamp(126px,39vw,164px);transition:background .2s}
+footer .socials a:hover{background:#ffdfac;color:#06192b}
+</style>
+
+<!--
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Noto
+Upstream-Contact: https://github.com/googlei18n/noto-fonts/issues
+ http://groups.google.com/group/noto-font
+Source: https://github.com/googlei18n/noto-fonts
+
+Files: *
+Copyright:
+  2010,2012-2020, Google Inc.
+  2015-2020, Google LLC.
+License-Grant:
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+License: OFL-1.1
+
+Files:
+ debian/*
+Copyright:
+  2013-2020, Jonas Smedegaard <dr@jones.dk>
+  2020, Purism, SPC
+  2013, Vasudev Kamath <kamathvasudev@gmail.com>
+License-Grant:
+ This program is free software;
+ you can redistribute it and/or modify it
+ under the terms of the GNU General Public License
+ as published by the Free Software Foundation;
+ either version 3, or (at your option) any later version.
+License: GPL-3+
+
+Files:
+ debian/NotoMono/NotoMono-Regular.ttf
+Copyright:
+  2007, Google Inc.
+License-Grant:
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+License: OFL-1.1
+
+License: OFL-1.1
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate
+ worldwide development of collaborative font projects,
+ to support the font creation efforts
+ of academic and linguistic communities,
+ and to provide a free and open framework
+ in which fonts may be shared and improved
+ in partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied,
+ modified and redistributed freely
+ as long as they are not sold by themselves.
+ The fonts, including any derivative works,
+ can be bundled, embedded,
+ redistributed and/or sold with any software
+ provided that any reserved names are not used
+ by derivative works.
+ The fonts and derivatives, however,
+ cannot be released under any other type of license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files
+ released by the Copyright Holder(s) under this license
+ and clearly marked as such.
+ This may include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such
+ after the copyright statement(s).
+ .
+ "Original Version" refers to the collection
+ of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative
+ made by adding to, deleting, or substituting —
+ in part or in whole —
+ any of the components of the Original Version,
+ by changing formats
+ or by porting the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer,
+ technical writer or other person
+ who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge,
+ to any person obtaining a copy of the Font Software,
+ to use, study, copy, merge, embed, modify, redistribute,
+ and sell modified and unmodified copies of the Font Software,
+ subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components,
+ in Original or Modified Versions,
+ may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software
+ may be bundled, redistributed and/or sold with any software,
+ provided that each copy contains the above copyright notice
+ and this license.
+ These can be included either as stand-alone text files,
+ human-readable headers or in the appropriate
+ machine-readable metadata fields within text or binary files
+ as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use
+ the Reserved Font Name(s)
+ unless explicit written permission is granted
+ by the corresponding Copyright Holder.
+ This restriction only applies to the primary font name
+ as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s)
+ or the Author(s) of the Font Software
+ shall not be used to promote,
+ endorse or advertise any Modified Version,
+ except to acknowledge the contribution(s)
+ of the Copyright Holder(s) and the Author(s)
+ or with their explicit written permission.
+ .
+ 5) The Font Software,
+ modified or unmodified, in part or in whole,
+ must be distributed entirely under this license,
+ and must not be distributed under any other license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void
+ if any of the above conditions are not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS",
+ WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ INCLUDING BUT NOT LIMITED TO
+ ANY WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.
+ IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT,
+ INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ ARISING FROM, OUT OF THE USE OR INABILITY TO USE
+ THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: GPL-3+
+License-Reference: /usr/share/common-licenses/GPL-3
+
+-->
+</head>
+<body>
+<header>
+<a href="#start" class="brand"><i class="mark"></i>عقاري</a>
+<nav><a href="#start">الرئيسية</a><a href="#map">الخريطة</a><a href="#details">تفاصيل العقار</a><a href="#sell">اعرض عقارك</a></nav>
+<a class="site" href="https://3kary.com/">افتح عقاري</a>
+</header>
+<div id="butterfly" aria-hidden="true"><i></i><i></i></div><main>
+<div id="start" class="movie">
+<div class="cinema">
+<img class="visual" fetchpriority="high" src="3kary-assets/6cf6aa2c1c2717f7.jpeg" alt="واجهة بيت من الشارع وممر وسط الأشجار"><canvas class="visual" width="1024" height="576" aria-hidden="true"></canvas><img hidden id="threshold" src="3kary-assets/6e437b9deaf10e6f.jpeg" alt=""><div class="loading" role="status"></div>
+<div class="shade"></div>
+<div class="opening">
+<h1>من أول الشارع<br><em>لحد باب بيتك.</em></h1>
+<p>اتبع الفراشة واكتشف البيت مع عقاري.</p>
+<button class="watch"><i></i>ابدأ الجولة</button>
+</div>
+<div class="ending"><h2>بيتك في <em>إيدك.</em></h2><a class="gold" href="#map">جرّب عقاري</a></div>
+
+<div class="hint">كمّل بالسكرول ↓</div>
+<a class="skip" href="#map">شوف العقارات ↓</a>
+</div>
+</div>
+<div id="map" class="explore">
+<div class="diorama">
+<img class="city" src="3kary-assets/8dbde9183927305a.webp" alt="صورة جوية توضيحية لحي سكني">
+<div class="pins" aria-label="عقارات تجريبية"></div>
+</div>
+<section class="copy pick">
+<h2>اختار مكانك <br><em>على الخريطة.</em></h2>
+<div class="switch"><button aria-pressed="true">شراء</button><button aria-pressed="false">إيجار</button></div>
+<div class="selection" aria-live="polite"><strong class="neighborhood"></strong><div class="spec"></div><b class="price"></b></div>
+<a class="gold" href="#details">شوف التفاصيل</a><small>الصور للتوضيح، والمواقع والأسعار تجريبية</small>
+</section>
+</div>
+<div id="details" class="explore"><section class="copy details">
+<h2>قرّب أكتر. <br><em>شوف التفاصيل.</em></h2>
+<p>قلّب بين الصور، راجع المساحة والسعر، واحفظ الشقة عشان ترجع لها في أي وقت.</p>
+<a class="gold" href="#sell">جرّب عرض عقارك</a>
+</section>
+<div class="phone" dir="rtl">
+<div class="status"><b>9:41</b><i></i><b>▰</b></div>
+<div class="gallery"><img src="3kary-assets/5b75939a6c4d8a0a.webp" alt="غرفة المعيشة"><button class="heart" aria-label="احفظ العقار" aria-pressed="false">♡</button><button class="photo">غرفة النوم</button></div>
+<div class="info"><small>معاينة تجريبية</small><h3 class="neighborhood"></h3><b class="price"></b><p class="spec"></p><p class="saved" role="status"></p><a href="#map">الرجوع للخريطة</a></div>
+</div>
+</div>
+<section id="sell">
+<div class="pitch"><h2>عندك عقار؟<br><em>اعرضه على عقاري.</em></h2><p>اختار المنطقة واكتب المساحة والسعر. شوف إعلانك وهو بيتكوّن قدامك.</p>
+<form>
+<label>المنطقة<select id="area"><option>التجمع الخامس</option><option>بيت الوطن</option><option>الرحاب</option></select></label>
+<label>المساحة بالمتر<input id="size" type="number" value="140" min="1" max="99999" required></label>
+<label>سعر البيع بالجنيه<input id="cost" value="4600000" type="number" min="1" max="999999999999" required></label>
+<button class="gold">شوفه على الخريطة</button>
+</form><small>تجربة محلية ببيانات افتراضية. الإعلان مش هيتنشر.</small>
+</div>
+<div class="demo"><img class="villa" src="3kary-assets/7a54eff396a98394.png" alt="نموذج توضيحي لفيلا">
+<img class="model" src="3kary-assets/8dbde9183927305a.webp" alt="">
+<article><img src="3kary-assets/5b75939a6c4d8a0a.webp" alt=""><div><strong id="demoTitle"></strong><p id="demoSize"></p><b id="demoCost"></b></div></article>
+<div class="newpin"><i></i><strong></strong></div>
+</div>
+</section>
+<footer><h2>جاهز تلاقي <em>عنوانك؟</em></h2><div class="socials">
+<a href="https://www.instagram.com/3kary.eg?jplx=MXA2eDY0YWl6b3h1Zw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1.25" stroke="none" fill="currentColor"/></svg>إنستجرام</a>
+<a href="https://www.facebook.com/share/1A7GhkzTKP/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22.6 12a10.6 10.6 0 1 0-12.25 10.47V15H7.66v-3h2.69V9.7c0-2.66 1.58-4.13 4-4.13 1.16 0 2.37.21 2.37.21v2.61h-1.34c-1.32 0-1.73.82-1.73 1.66V12h2.94l-.47 3h-2.47v7.47A10.6 10.6 0 0 0 22.6 12Z"/></svg>فيسبوك</a>
+</div><a href="#start">ارجع للبداية</a></footer>
+</main>
+
+<script>const files={"aerial.webp": "3kary-assets/8dbde9183927305a.webp", "lounge.webp": "3kary-assets/5b75939a6c4d8a0a.webp", "path/0.webp": "3kary-assets/3094fd6ed4efcfbc.webp", "path/1.webp": "3kary-assets/38def3416dd4035e.webp", "path/2.webp": "3kary-assets/a95cbdcd244eaa5a.webp", "path/3.webp": "3kary-assets/08cc2bb398ab7f14.webp", "path/4.webp": "3kary-assets/e64ceb0cb7b58f02.webp", "path/5.webp": "3kary-assets/1759e5306ecc37ff.webp", "path/6.webp": "3kary-assets/8e8603c6c39eabcf.webp", "path/7.webp": "3kary-assets/3887e08b039e933d.webp", "path/8.webp": "3kary-assets/985410042df6d73a.webp", "path/9.webp": "3kary-assets/e12a8570afd8656b.webp", "suite.webp": "3kary-assets/efb35199494a5d06.webp", "walk/0.webp": "3kary-assets/f16560ac31c06c24.webp", "walk/1.webp": "3kary-assets/16da637877019d0a.webp", "walk/10.webp": "3kary-assets/4248d629a2c4b9eb.webp", "walk/11.webp": "3kary-assets/bd1d369d6b273f15.webp", "walk/12.webp": "3kary-assets/9a6996b0a427619c.webp", "walk/13.webp": "3kary-assets/bb313bc98396b530.webp", "walk/14.webp": "3kary-assets/10a40f1adb78d2c2.webp", "walk/15.webp": "3kary-assets/e941e333f5d9de4d.webp", "walk/16.webp": "3kary-assets/97fe1e59cf74b68c.webp", "walk/17.webp": "3kary-assets/c41400484fe36b5c.webp", "walk/18.webp": "3kary-assets/a522dd59f4dab104.webp", "walk/19.webp": "3kary-assets/427901db4f8c5591.webp", "walk/2.webp": "3kary-assets/ad24325a58c89791.webp", "walk/20.webp": "3kary-assets/871d5d03967783f1.webp", "walk/21.webp": "3kary-assets/11bc519923f73a08.webp", "walk/22.webp": "3kary-assets/e10eba6de4f16c22.webp", "walk/23.webp": "3kary-assets/9d499b472efa2c11.webp", "walk/24.webp": "3kary-assets/fd7b983cde0f9256.webp", "walk/25.webp": "3kary-assets/3281b4dc3ade340b.webp", "walk/26.webp": "3kary-assets/4f16b9fa3713445f.webp", "walk/27.webp": "3kary-assets/3111b6416334e792.webp", "walk/28.webp": "3kary-assets/29fc42d4cf843753.webp", "walk/29.webp": "3kary-assets/a54586bdfe51216c.webp", "walk/3.webp": "3kary-assets/9ef8f644edba044f.webp", "walk/30.webp": "3kary-assets/210dc8bb10fea1da.webp", "walk/31.webp": "3kary-assets/e8d4dc4e2c86338d.webp", "walk/32.webp": "3kary-assets/8533bb82f1dc0a7f.webp", "walk/33.webp": "3kary-assets/60bd3c0d14a00857.webp", "walk/34.webp": "3kary-assets/9359e9ce9fd2d9a0.webp", "walk/35.webp": "3kary-assets/1569d0ccd0f931c5.webp", "walk/36.webp": "3kary-assets/43deffd95b8089e9.webp", "walk/37.webp": "3kary-assets/225dfe919e24cc86.webp", "walk/38.webp": "3kary-assets/77429b6959b2b5bd.webp", "walk/39.webp": "3kary-assets/86c01b2e1bca7933.webp", "walk/4.webp": "3kary-assets/73a5b1b0fa53bbb7.webp", "walk/40.webp": "3kary-assets/98c1acade6a269d1.webp", "walk/41.webp": "3kary-assets/7a40b9a12b5c1be4.webp", "walk/42.webp": "3kary-assets/0f330a5a128347d1.webp", "walk/43.webp": "3kary-assets/d90b1253528923a7.webp", "walk/44.webp": "3kary-assets/7d16283807b2d467.webp", "walk/45.webp": "3kary-assets/dc0e3f40ac5bb0f0.webp", "walk/46.webp": "3kary-assets/fdf387bceb0c8740.webp", "walk/47.webp": "3kary-assets/01e74da831297f96.webp", "walk/48.webp": "3kary-assets/3ecefce0518fd2d6.webp", "walk/49.webp": "3kary-assets/9485c05c64f22f95.webp", "walk/5.webp": "3kary-assets/312ac5e60f6363bc.webp", "walk/50.webp": "3kary-assets/ec126625c17d87ce.webp", "walk/51.webp": "3kary-assets/528a24355e5fb8ee.webp", "walk/52.webp": "3kary-assets/fa6ac7b1be1ed84c.webp", "walk/53.webp": "3kary-assets/778068c141979933.webp", "walk/54.webp": "3kary-assets/639d42194f98c8a8.webp", "walk/55.webp": "3kary-assets/519ce9b5a01bc69a.webp", "walk/56.webp": "3kary-assets/485ba5702592bb22.webp", "walk/57.webp": "3kary-assets/444302395ceeb6c3.webp", "walk/58.webp": "3kary-assets/bec1d41b35ec6e16.webp", "walk/59.webp": "3kary-assets/8c98858a5747d7c2.webp", "walk/6.webp": "3kary-assets/fe5366411a24ef72.webp", "walk/7.webp": "3kary-assets/391ece2920576b75.webp", "walk/8.webp": "3kary-assets/3ee25fa00d38a2b9.webp", "walk/9.webp": "3kary-assets/90426b861ffedcda.webp"};
+const one = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const places = [
+  ['التجمع الخامس', 155, 3, 5200000, 26000, 47, 50],
+  ['الرحاب', 115, 2, 4100000, 22000, 30, 65],
+  ['بيت الوطن', 185, 3, 6500000, 31000, 65, 38]
+];
+const number = n => n.toLocaleString('ar-EG');
+const saved = new Set();
+let selected = 0;
+let rent = 0;
+const pins = places.map(([area,,,,,x,y], index) => {
+  const pin = document.createElement('button');
+  pin.style.left = x+'%';
+  pin.style.top = y+'%';
+  pin.onclick = () => { selected=index; update(); };
+  one('.pins').append(pin);
+  return pin;
+});
+function update() {
+  const [area,size,rooms,buy,monthly] = places[selected];
+  const price = number(rent ? monthly : buy) + (rent ? ' ج.م شهريًا' : ' ج.م');
+  all('.price').forEach(node => node.textContent = price);
+  all('.neighborhood').forEach(node => node.textContent = 'شقة في '+area);
+  all('.spec').forEach(node => node.textContent = number(size)+' م²  ·  '+(rooms===2?"غرفتين":"٣ غرف")+"  ·  حمّامين");
+  pins.forEach((pin,i) => {
+    pin.textContent = rent ? number(places[i][4]/1000)+' ألف' : number(places[i][3]/1000000)+' مليون';
+    pin.setAttribute('aria-label',places[i][0]+'، '+pin.textContent+' جنيه');
+    pin.setAttribute('aria-pressed',i===selected);
+  });
+  all('.switch button').forEach((b,i) => b.setAttribute('aria-pressed',i===rent));
+  const liked = saved.has(selected+'-'+rent);
+  one('.heart').textContent = liked ? '♥' : '♡';
+  one('.heart').setAttribute('aria-pressed',liked);
+  one('.saved').textContent = liked ? 'اتحفظ في مفضلة الجولة' : '';
+}
+all('.switch button').forEach((b,i) => b.onclick=()=>{rent=i;update()});
+one('.heart').onclick = () => {
+  const key = selected+'-'+rent;
+  if (saved.has(key)) saved.delete(key);
+  else saved.add(key);
+  update();
+};
+let outside=false;
+one('.photo').onclick=()=>{
+  outside=!outside;
+  one('.gallery img').src=files[outside?'suite.webp':'lounge.webp'];
+  one('.gallery img').alt=outside?'غرفة النوم':'غرفة المعيشة';
+  one('.photo').textContent=outside?'غرفة المعيشة':'غرفة النوم';
+};
+update();
+
+const form=one('form');
+function preview(){
+  one('.demo').classList.remove('placed');
+  one('#demoTitle').textContent='عقار في '+one('#area').value;
+  one('#demoSize').textContent=number(+one('#size').value)+' م²';
+  one('#demoCost').textContent=number(+one('#cost').value)+' ج.م';
+  one('.newpin strong').textContent=one('#demoCost').textContent;
+  one('form button').textContent='شوفه على الخريطة';
+}
+form.oninput=preview;
+form.onsubmit=event=>{
+  event.preventDefault();
+  const placed=one('.demo').classList.toggle('placed');
+  one('form button').textContent=placed?'ارجع للإعلان':'شوفه على الخريطة';
+  if(innerWidth<760) one('.demo').scrollIntoView({block:'center'});
+};
+preview();
+
+const movie=one('.movie'),video=one('canvas');
+const clamp=v=>Math.max(0,Math.min(1,v));
+let goal=0,travel=0,auto=false,raf=0,expected=-1;
+function display(p){
+ const intro=1-clamp((p-.006)/.075),end=clamp((p-.935)/.058);
+ const density=Math.max(intro,end);
+ for(const [sel,alpha] of [['.opening',intro],['.ending',end],['.hint',intro]]){
+  const el=one(sel);
+  el.style.opacity=alpha;
+  el.style.visibility=alpha>.01?'visible':'hidden';
+  el.inert=alpha<.25;
+ }
+ one('.shade').style.setProperty('--density',density*.96);
+ one('.shade').style.setProperty('--half',density*.82);
+ const focus=.5;
+ const ratio=video.clientWidth/(video.clientHeight*16/9);
+ one('img.visual').style.objectPosition=video.style.objectPosition=(ratio<.99?clamp((focus-.5*ratio)/(1-ratio)):focus)*100+'% 50%';
+}
+function track(p){
+ expected=Math.round(p*travel);
+ window.scrollTo({top:expected,behavior:'instant'});
+}
+const ctx=video.getContext('2d'),statusBox=one('.loading');
+const frames=new Map(),pending=new Map(),failed=new Set();
+let wanted=0,shown=0,clock=0,waiting=0,lastFrame=-1,dir=1;
+function prepare(i){
+ if(i<0||i>69||frames.has(i)||pending.has(i)||failed.has(i)||pending.size>=4)return;
+ const img=new Image();
+ pending.set(i,img);
+ img.onload=()=>{
+   pending.delete(i);
+   frames.set(i,img);
+   while(frames.size>7){
+     const far=[...frames.keys()].sort((a,b)=>Math.abs(b-wanted)-Math.abs(a-wanted))[0];
+     frames.delete(far);
+   }
+   schedule();
+ };
+ img.onerror=()=>{pending.delete(i);failed.add(i);schedule()};
+ img.src=files[i<10?'path/'+i+'.webp':'walk/'+(i-10)+'.webp'];
+}
+const entrance=one('#threshold');
+function approach(img,n){
+ const t=n/180,u=clamp((t-.74)/.20),open=u*u*(3-2*u);
+ const zoom=1/(1-.972*Math.pow(t,1.48));
+ const cx=(510-8*clamp((t-.76)/.21))/960,cy=310/540;
+ const w=1024*zoom,h=576*zoom,x=512-w*(.5+(cx-.5)*t),y=288-h*(.5+(cy-.5)*t);
+ const frame=Math.floor(n/2),sx=frame%3*1280,sy=Math.floor(frame%9/3)*720;
+ ctx.drawImage(img,sx,sy,1280,720,x,y,w,h);
+ if(open&&entrance.naturalWidth){
+  const dw=.040*w,dh=.124*h,dx=x+cx*w-dw/2,dy=y+cy*h-dh/2;
+  ctx.save();
+  ctx.beginPath();ctx.rect(dx,dy,dw*open,dh);ctx.clip();
+  const scale=.93+.07*open;
+  ctx.fillStyle='#100d09';ctx.fillRect(0,0,1024,576);
+  ctx.globalAlpha=Math.min(1,open*1.8);
+  ctx.drawImage(entrance,512*(1-scale),288*(1-scale),1024*scale,576*scale);
+  ctx.restore();
+  if(open<1)ctx.drawImage(img,sx+(cx-.020)*1280,sy+(cy-.062)*720,.04*1280,.124*720,dx+dw*open,dy,dw*(1-open),dh);
+  ctx.fillStyle='rgba(23,10,2,'+open*.76+')';
+  ctx.fillRect(dx+dw*open,dy,dw*(1-open),dh);
+ }
+}
+function paint(p){
+ const n=Math.min(719,Math.floor(p*720)),i=n<180?Math.floor(n/18):10+Math.floor((n-180)/9);
+ wanted=i;prepare(i);
+ for(let j=1;j<=3;j++)prepare(i+dir*j);
+ const img=frames.get(i);
+ if(!img){
+   if(!waiting)waiting=performance.now();
+   if(failed.has(i)){
+     stop();
+     statusBox.textContent='تعذّر تحميل المشهد، اضغط للتجربة تاني';
+     return false;
+   }
+   if(performance.now()-waiting>300)statusBox.textContent='بنحمّل المشهد…';
+   return false;
+ }
+ statusBox.textContent='';
+ waiting=0;
+ if(lastFrame!==n){
+  if(n<180)approach(img,n);
+  else ctx.drawImage(img,n%3*1024,Math.floor(n%9/3)*576,1024,576,0,0,1024,576);
+  lastFrame=n;video.style.visibility=n===0?'hidden':'visible';
+ }
+ return true;
+}
+function draw(now){
+ raf=0;
+ const elapsed=Math.min(65,now-clock);
+ clock=now;
+ if(auto){
+  const next=Math.min(1,goal+elapsed/24000);
+  if(paint(next)){
+    shown=goal=next;track(goal);display(goal);
+    if(goal===1)stop();
+  }
+  if(auto)schedule();
+ }else{
+  const delta=goal-shown;
+  const target=Math.abs(delta)<.002||Math.abs(delta)>.22||matchMedia('(prefers-reduced-motion: reduce)').matches?goal:shown+delta*.18;
+  if(paint(target)){
+    shown=target;
+    display(shown);
+    if(shown!==goal)schedule();
+  }else if(waiting&&!statusBox.textContent)schedule();
+ }
+}
+function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
+function stop(){
+ auto=false;
+ display(goal);
+}
+function scrollFrame(){
+ if(Math.abs(scrollY-expected)<2&&expected>=0)return;
+ if(auto)stop();
+ expected=-1;
+ const p=clamp(scrollY/travel);
+ dir=p<goal?-1:1;
+ goal=p;
+ schedule();
+}
+function resize(){
+ travel=Math.max(1,movie.offsetHeight-one('.cinema').offsetHeight);
+ if(!auto){expected=-1;scrollFrame()}
+}
+function run(){
+ if(auto){stop();return}
+ goal=shown>.998?0:shown;
+ failed.clear();
+ clock=performance.now();
+ dir=1;auto=true;
+ schedule();
+}
+one('.watch').onclick=run;
+statusBox.onclick=()=>{failed.clear();schedule()};
+addEventListener('wheel',()=>{if(auto)stop()},{passive:true});
+addEventListener('touchmove',()=>{if(auto)stop()},{passive:true});
+addEventListener('scroll',scrollFrame,{passive:true});
+addEventListener('resize',resize);
+addEventListener('pageshow',resize);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto)stop()});
+resize();
+const guide=one('#butterfly');
+const route=[
+ [0,34,46,-32,1.15],[.031,22,54,-115,.84],[.068,41,69,81,.72],[.102,60,56,48,.62],[.132,55,38,-47,.46],[.168,43,48,-129,.48],[.193,49,56,75,.39],[.222,49,49,23,.27],[.25,53,48,79,.32],
+ [.31,69,64,133,.58],[.39,45,39,-52,.86],[.46,24,55,-114,.67],[.54,46,68,70,.46],[.63,70,43,32,.65],[.72,50,34,-79,.9],[.81,25,55,-135,.64],[.9,56,61,81,.45],[1,35,46,-36,.86]
+];
+const reduceFlight=matchMedia('(prefers-reduced-motion:reduce)');
+const mapSection=one('#map'), detailSection=one('#details'), sellSection=one('#sell');
+const header=one('header');
+let butterflyFrame=0;
+function fly(time){
+ if(reduceFlight.matches){butterflyFrame=0;return}
+ const w=innerWidth,h=innerHeight,mobile=w<=760;
+ const points=route.slice();
+ let t=shown;
+ if(scrollY>travel){
+  const end=Math.max(travel+1,document.documentElement.scrollHeight-h);
+  const startOf=(el,fallback)=>el ? el.getBoundingClientRect().top+scrollY : fallback;
+  const land=(target,dest,side,tilt,scale,fx,fy)=>{
+   const prev=points[points.length-1][0];
+   const next=1+(Math.min(dest,end)-travel)/h;
+   if(next<=prev+.005)return;
+   const box=target?.getBoundingClientRect();
+   const usable=box&&box.width>0;
+   const x=usable?(box.left+box.width*fx)*100/w:side;
+   const y=usable?(box.top+scrollY-dest+box.height*fy-Math.min(36,w*.052))*100/h:52;
+   const minY=((header?.offsetHeight||0)+44)*100/h;
+   points.push([(prev+next)/2,side,side>50?60:39,side>50?110:-92,.84],
+     [next,Math.max(9,Math.min(91,x)),Math.max(minY,Math.min(88,y)),tilt,scale]);
+  };
+  const mapY=startOf(mapSection,travel+h);
+  const detailsY=startOf(detailSection,mapY+h);
+  const sellY=startOf(sellSection,detailsY+h);
+  const villa=one('.demo.placed .newpin')||one('.villa');
+  const villaY=villa?scrollY+villa.getBoundingClientRect().top+villa.offsetHeight*.45:sellY+h*.6;
+  land(pins[selected],mapY,18,-31,.59,.5,0);
+  land(one('.heart'),detailsY,mobile?83:54,27,.59,.5,0);
+  land(villa,Math.min(end-(end-sellY)*.25,Math.max(sellY,villaY-h*.58)),16,-31,.72,.76,.3);
+  land(one('footer .socials')||one('footer h2'),end,78,27,.64,.5,0);
+  t=1+(scrollY-travel)/h;
+ }
+ const last=points.length-1;
+ t=Math.max(0,Math.min(t,points[last][0]));
+ const j=Math.max(1,points.findIndex(k=>k[0]>=t));
+ const a=points[j-1],b=points[j],v=clamp((t-a[0])/(b[0]-a[0])),f=v*v*(3-2*v);
+ const mix=i=>a[i]+(b[i]-a[i])*f;
+ let x=mix(1),y=mix(2);
+ if(mobile&&t<.18){const fade=1-t/.18;x+=(x-50)*.32*fade;y+=12*fade}
+ const float=time*.002;
+ const px=x*w/100+Math.sin(float)*9,py=y*h/100+Math.sin(1.6*float)*7;
+ guide.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%) rotate('+(mix(3)+Math.sin(float)*12)+'deg) scale('+mix(4)+')';
+ butterflyFrame=requestAnimationFrame(fly);
+}
+function startFlight(){
+ if(guide&&!butterflyFrame&&!reduceFlight.matches)butterflyFrame=requestAnimationFrame(fly);
+}
+reduceFlight.addEventListener?.('change',startFlight);
+startFlight();
+</script></body></html>
